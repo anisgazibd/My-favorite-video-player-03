@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Custom YouTube-Style Player with Ads</title>
+  <link href="https://vjs.zencdn.net/7.21.1/video-js.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/videojs-quality-selector-hd@1.0.1/dist/videojs-quality-selector-hd.css" rel="stylesheet">
+  <style>
+    body { margin: 0; background: #000; }
+    .video-js { width: 100%; height: auto; max-height: 100vh; }
+    .vjs-poster { background-size: cover; }
+  </style>
+</head>
+<body>
+
+  <video class="video-js vjs-default-skin vjs-big-play-centered" controls="" data-setup='{"fluid": true, "liveui": true}' id="my-video" preload="auto"
+    poster="https://res.cloudinary.com/dlklqihg6/image/upload/v1758680717/x2jfniebophgax5sr5ui.png">
+    <source src="https://muc200.myluck1.top:8088/live/webcrice08/playlist.m3u8?id=116153&pk=1fd32e02403475213644684e2dcaa23c4c48d7d5612fdc03bbae56af91db8dcba03a70851c024342ef23eb18b09bde4b0892679ebd682c47ca6c3caa86b1aa25" type="application/x-mpegURL">
+    <track default="" kind="captions" label="English" src="subtitles.vtt" srclang="en">
+  </video>
+
+  <!-- Video.js Core -->
+  <script src="https://vjs.zencdn.net/7.21.1/video.min.js"></script>
+
+  <!-- Quality Selector -->
+  <script src="https://cdn.jsdelivr.net/npm/videojs-quality-selector-hd@1.0.1/dist/videojs-quality-selector-hd.min.js"></script>
+
+  <!-- Playback Rate -->
+  <script>
+    var player = videojs('my-video');
+    player.ready(function () {
+      player.controlBar.addChild('QualitySelectorHD');
+      player.controlBar.playbackRateMenuButton.show();
+      player.playbackRates([0.25, 0.5, 1, 1.25, 1.5, 2, 2.5]);
+    });
+  </script>
+
+  <!-- Google IMA SDK -->
+  <script src="https://imasdk.googleapis.com/js/sdkloader/ima3.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/videojs-ima@1.9.1/dist/videojs.ima.min.js"></script>
+
+  <!-- Ads Setup -->
+  <script>
+    player.ima({
+      id: 'my-video',
+      adTagUrl: 'https://pubads.g.doubleclick.net/gampad/ads?sz=640x480&iu=/124319096/external/single_ad_samples&env=vp&gdfp_req=1&output=vast&unviewed_position_start=1&cust_params=sample_ct%3Dlinear&correlator='
+    });
+  </script>
+
+</body>
+</html>
